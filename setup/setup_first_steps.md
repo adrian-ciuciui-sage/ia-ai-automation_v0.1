@@ -64,8 +64,13 @@ This document records the setup plan, the work and design discussions completed 
 5. Agreed that debugging must not silently add or change test cases. The exact mechanism for preserving and checking the fixed test set is still undecided.
 6. Agreed that project needs should have corresponding, specific skills, and that those skills must follow the project’s framework-specific code and conventions.
 7. Reaffirmed the framework design principle: each activity should have one prescribed method, to reduce variation and improve consistency.
+8. The engineer input format needs more discussion to find a workable middle ground between ease of use and enough structure for any LLM, guided by agents or skills, to carry out the work successfully.
+9. Agreed that raw Playwright Codegen output is to be transformed into framework-ready pytest code that follows all framework rules. The exact transformation rules remain to be defined.
+10. Agreed that every action needs its own skill; skills are part of the project infrastructure and foundation. The exact action-to-skill inventory remains to be defined.
+11. Discussed whether a video adds useful context alongside Codegen. Codegen records actions and can record selected assertions; a video can add visual context about page state and transitions. Video's role in the project remains open.
+12. Deferred deciding how to preserve the fixed test set during debugging. Track this in `setup/setup_decisions_and_pending_actions.md` and revisit it when we reach that design concern.
 
-**Current result:** Raw recordings or descriptions need a defined intake and adaptation process; framework code and project-specific skills both guide the LLM. The exact input format, Codegen processing steps, and skill set remain to be designed.
+**Current result:** Step 4 remains in progress. The input format needs a convenience-versus-clarity discussion. Raw Codegen must become framework-ready pytest under the framework rules, and every action must have its own skill. The exact Codegen conversion rules, initial skill inventory, and whether videos should be accepted as optional context remain open. Fixed-test-set enforcement is explicitly deferred.
 
 ### 5. Design the framework architecture — next step
 
