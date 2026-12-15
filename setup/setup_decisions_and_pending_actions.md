@@ -15,6 +15,16 @@ A working register of questions intentionally left open while defining the frame
 - **Skills (partly decided):** Every action needs its own skill; skills are part of the project infrastructure and foundation. Still define the initial action-to-skill inventory and the rules each skill follows.
 - **Coordination:** How should the Python framework pass context between the flow, agents, skills, and repository?
 
+## Architecture Draft
+
+The regular workflow is recorded in [automation_framework_architecture.md](automation_framework_architecture.md). This is a working sketch; Step 4 remains in progress, and the detailed architecture is to be refined after its conventions and tools are settled.
+
+1. Engineer describes the flow and expected behavior; raw Playwright Codegen is supplied when used for the flow. The exact input format remains open.
+2. The local Python framework starts a session. AI follows the framework rules and the skill for each action, creates framework-ready pytest from the engineer-defined cases and Codegen recording when supplied, and makes the application code changes.
+3. The framework runs the fixed pytest set. If it passes, the framework prepares and opens a pull request.
+4. If it fails, the LLM investigates and attempts a fix, then the framework reruns the tests. Three consecutive runs with the same error stop the workflow without a pull request; a different error starts its count at one.
+5. Each session keeps its own text history; its format and location remain undecided.
+
 ## Skills to Implement and Maintain
 
 Every action in the framework must have its own skill. Keep this register current: add actions when we identify that they need skill coverage, and update a status when we mention that a skill has been implemented. “Present in repository” means its skill files exist; it does not by itself mean the framework has validated the skill in use.
