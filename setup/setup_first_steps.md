@@ -4,7 +4,7 @@ This document records the setup plan, the work and design discussions completed 
 
 ## Current position
 
-**Current step: 5 — Design the framework architecture.** The overall workflow has been sketched, but its interfaces and implementation details remain open. The project is focused on creating the framework infrastructure; selecting or building a particular automation flow is not the current goal.
+**Current step: 4 — Settle the framework conventions and tools.** This step is still in progress. We will not move to Step 5 until its conventions and tools have been settled. The project is focused on creating the framework infrastructure; selecting or building a particular automation flow is not the current goal.
 
 ## Plan and work history
 
@@ -67,7 +67,7 @@ This document records the setup plan, the work and design discussions completed 
 
 **Current result:** Raw recordings or descriptions need a defined intake and adaptation process; framework code and project-specific skills both guide the LLM. The exact input format, Codegen processing steps, and skill set remain to be designed.
 
-### 5. Design the framework architecture — current focus
+### 5. Design the framework architecture — next step
 
 **Goal:** Define the single prescribed path from an engineer’s flow description to a reviewed pull request.
 
