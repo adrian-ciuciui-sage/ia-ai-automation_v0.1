@@ -15,6 +15,29 @@ A working register of questions intentionally left open while defining the frame
 - **Skills (partly decided):** Every action needs its own skill; skills are part of the project infrastructure and foundation. Still define the initial action-to-skill inventory and the rules each skill follows.
 - **Coordination:** How should the Python framework pass context between the flow, agents, skills, and repository?
 
+## Skills to Implement and Maintain
+
+Every action in the framework must have its own skill. Keep this register current: add actions when we identify that they need skill coverage, and update a status when we mention that a skill has been implemented. “Present in repository” means its skill files exist; it does not by itself mean the framework has validated the skill in use.
+
+### Existing skill files
+
+1. **`grill-with-docs` — present in repository.** Its files are under `.agents/skills/grill-with-docs/`.
+2. **`grilling` — present in repository.** Its files are under `.agents/skills/grilling/`.
+3. **`domain-modeling` — present in repository.** Its files are under `.agents/skills/domain-modeling/`.
+
+These initial skills are not yet confirmed as covering the framework’s action-by-action workflow.
+
+### Framework action skills to define and implement
+
+1. **Engineer flow intake and clarification — needs coverage.** Understand the engineer’s description, identify missing or conflicting details, and establish the expected flow. The input format is still being discussed.
+2. **Playwright Codegen adaptation and test generation — needs coverage.** Transform raw Codegen output and engineer-defined test cases into framework-ready pytest code that follows the framework rules. The precise conversion rules remain open.
+3. **Application code implementation — needs coverage.** Make the code changes required by the engineer-defined flow, following project conventions.
+4. **Test execution and pass gate — needs coverage.** Run the required pytest tests and report whether the PR gate is satisfied. The gate rule is agreed: no PR before passing tests.
+5. **Test failure investigation and fix — needs coverage.** Diagnose a failed run and attempt a fix while respecting the fixed test set. The test-set protection mechanism is deferred for later discussion.
+6. **Pull request preparation — needs coverage.** Prepare and open a pull request only after the required tests pass. The content and exact procedure remain open.
+
+The boundaries and complete inventory of action skills will be refined as Step 4 conventions and tools are settled and the framework foundation is designed.
+
 ## Code Changes and Test Gate
 
 - **Test authorship:** Agreed: the engineer defines the fixed test cases, and the LLM transforms raw Playwright Codegen input into framework-ready pytest code that follows all framework rules. Define the conversion rules.
